@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Check List Proyecto Final Marca Territorio</title>
+  <style>
+    :root{
+      --bg:#f6f7fb; --card:#ffffff; --ink:#172033; --muted:#657084; --line:#dfe4ee;
+      --brand:#4f46e5; --brand-2:#06b6d4; --ok:#16a34a; --bad:#dc2626; --warn:#f59e0b;
+      --shadow:0 10px 25px rgba(16,24,40,.08); --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;background:linear-gradient(180deg,#eef2ff 0,#f8fafc 260px);color:var(--ink)}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.88);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--line)}
+    .wrap{max-width:1200px;margin:0 auto;padding:20px}
+    .hero{display:flex;gap:16px;align-items:center;justify-content:space-between}
+    h1{font-size:24px;line-height:1.15;margin:0 0 4px;font-weight:850;letter-spacing:-.02em}
+    .subtitle{color:var(--muted);font-size:14px}.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#eef2ff;color:#3730a3;font-weight:700;font-size:13px}
+    .toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 12px;border-radius:12px;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border:0}.btn.danger{color:#b91c1c}.btn:hover{transform:translateY(-1px)}
+    main.wrap{padding-top:24px}.grid{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:18px}
+    h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:16px 0 8px;color:#243047}.small{font-size:12px;color:var(--muted)}
+    .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:800;margin-bottom:6px}
+    input[type="text"], input[type="date"], input[type="number"], select, textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:#fff;color:var(--ink)}
+    select{appearance:auto}.group-card{grid-column:1/-1;border:1px solid #c7d2fe;background:#f8faff;border-radius:14px;padding:12px}.group-card strong{display:block;margin-bottom:4px}.group-roster{font-size:13px;color:#334155;line-height:1.45}.quick-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.group-chip{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;text-align:left;cursor:pointer;font-size:13px}.group-chip:hover{border-color:#818cf8;background:#eef2ff}.group-chip b{color:#3730a3}
+    textarea{min-height:86px;resize:vertical}.folder-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pillcheck{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:#fafafa;font-size:14px}.pillcheck input{width:17px;height:17px}
+    table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}th,td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child td{border-bottom:0}th{font-size:12px;text-align:left;color:#475569;background:#f8fafc;text-transform:uppercase;letter-spacing:.04em}td.actions, th.actions{text-align:center;width:86px}.yn{display:flex;justify-content:center;gap:14px}.yn label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px}.rating-row{display:grid;grid-template-columns:minmax(180px,1fr) repeat(5,88px);gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}.rating-row:last-child{border-bottom:0}.rating-head{font-size:12px;color:var(--muted);font-weight:800;text-transform:uppercase}.scorebox{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:14px;padding:12px;border-radius:14px;background:#f8fafc;border:1px solid var(--line)}.scorebox .field{width:140px}.result{font-weight:850;font-size:18px}.section-title{display:flex;justify-content:space-between;gap:10px;align-items:center}.weight{font-size:12px;color:#4338ca;background:#eef2ff;border-radius:999px;padding:6px 10px;font-weight:850}.chapter{border-left:4px solid #c7d2fe;padding-left:12px;margin:12px 0}.check-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.summary{position:sticky;top:94px}.big-score{font-size:46px;line-height:1;font-weight:900;letter-spacing:-.05em;margin:8px 0}.progress{height:10px;border-radius:999px;background:#e5e7eb;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,var(--brand),var(--brand-2));width:0%}.summary-table td{font-size:13px}.summary-table td:last-child{text-align:right;font-weight:800}.excellence{display:grid;gap:9px}.footer-notes{display:grid;grid-template-columns:1fr;gap:12px}.hint{border-left:4px solid var(--warn);background:#fffbeb;padding:10px 12px;border-radius:12px;color:#854d0e;font-size:13px}
+    @media (max-width:980px){.grid{grid-template-columns:1fr}.summary{position:static}.rating-row{grid-template-columns:1fr 1fr}.rating-head{display:none}.meta,.folder-list,.check-columns{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.toolbar{justify-content:flex-start}}
+    @media print{header,.toolbar,.hint{display:none}.wrap{max-width:none;padding:0}.grid{grid-template-columns:1fr}.summary{position:static}.card{box-shadow:none;break-inside:avoid;margin-bottom:10px}.btn{display:none}body{background:#fff}.rating-row{grid-template-columns:minmax(220px,1fr) repeat(5,80px)}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <div>
+        <div class="badge">Evaluación ágil</div>
+        <h1>Check List Oficial de Verificación y Evaluación</h1>
+        <div class="subtitle">Proyecto final – Marca Territorio · Branding y Gestión de Identidad</div>
+      </div>
+      <div class="toolbar">
+        <button class="btn" onclick="saveLocal()">Guardar</button>
+        <button class="btn" onclick="loadLocal()">Cargar</button>
+        <button class="btn" onclick="exportJSON()">Exportar JSON</button>
+        <button class="btn" onclick="window.print()">Imprimir / PDF</button>
+        <button class="btn danger" onclick="resetForm()">Limpiar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap grid">
+    <section>
+      <div class="card">
+        <h2>Datos del proyecto</h2>
+        <div class="meta">
+          <div class="field"><label>Grupo</label><select name="grupo" id="grupoSelect" onchange="selectGroup(this.value)"><option value="">Seleccione un grupo</option></select></div>
+          <div class="field"><label>Territorio</label><input name="territorio" type="text" placeholder="Territorio evaluado"></div>
+          <div class="field"><label>Integrantes</label><input name="integrantes" type="text" placeholder="Integrantes"></div>
+          <div class="group-card" id="groupInfo"><strong>Grupo seleccionado</strong><div class="group-roster">Seleccione un grupo para cargar automáticamente territorio e integrantes.</div></div>
+          <div class="group-card"><strong>Acceso rápido por número y nombre</strong><div class="quick-groups" id="quickGroups"></div></div>
+          <div class="field"><label>Evaluador</label><input name="evaluador" type="text" placeholder="Nombre del evaluador"></div>
+          <div class="field"><label>Fecha</label><input name="fecha" type="date"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><h2>Control general de entrega</h2><span class="weight">Repositorio digital</span></div>
+        <h3>Organización requerida</h3>
+        <div class="folder-list" id="folders"></div>
+        <h3>Verificación</h3>
+        <div id="generalTable"></div>
+        <div class="field" style="margin-top:12px"><label>Observaciones</label><textarea name="obs_general"></textarea></div>
+      </div>
+
+      <div id="sections"></div>
+
+      <div class="card">
+        <h2>Indicadores de excelencia en Marca Territorio</h2>
+        <p class="small">Marque los aspectos sobresalientes del proyecto.</p>
+        <div class="excellence" id="excellence"></div>
+        <div class="scorebox"><span class="result">Indicadores alcanzados: <span id="excelCount">0</span> / 7</span></div>
+      </div>
+
+      <div class="card">
+        <h2>Concepto general del evaluador</h2>
+        <div class="footer-notes">
+          <div class="field"><label>Concepto general</label><textarea name="concepto_general"></textarea></div>
+          <div class="field"><label>Fortalezas</label><textarea name="fortalezas"></textarea></div>
+          <div class="field"><label>Aspectos por mejorar</label><textarea name="aspectos_mejorar"></textarea></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="summary card">
+      <h2>Consolidado final</h2>
+      <div class="small">La nota final se calcula con los pesos del documento. Escala esperada: 1.0 a 5.0.</div>
+      <div class="big-score" id="finalScore">0.00</div>
+      <div class="progress"><div class="bar" id="finalBar"></div></div>
+      <h3>Resultados por componente</h3>
+      <table class="summary-table"><tbody id="summaryBody"></tbody></table>
+      <div class="hint" style="margin-top:14px">Tip: use “Usar promedio” en cada componente para convertir las valoraciones en nota automática, o escriba la nota manualmente.</div>
+    </aside>
+  </main>
+
+<script>
+const groups = [
+ {no:1, grupo:'Runous', lugar:'El Guamo', lider:'Celis Hernández Nicole Marcela', integrantes:['Gonzalez Gutierrez Maria Paula','Ordoñez Valenzuela David Santiago','Gacheta Cucaita Johan Sebastian','Diaz Delgado Camila']},
+ {no:2, grupo:'tanukyro', lugar:'Valledupar', lider:'Barbosa Mondragon Mariana Alejandra', integrantes:['Romero Linares Janny Alexandra','Muñoz Malagon Julian Mateo']},
+ {no:3, grupo:'mintrelle', lugar:'Soacha', lider:'Ayala Mosquera Gian Carlo', integrantes:['Perafán Pérez Tania Estefania','Rios Henao Daniel David']},
+ {no:4, grupo:'Copetoons', lugar:'La Candelaria', lider:'Santiago Gil Batanero', integrantes:['Salazar Moreno Jorge Andrés','Gutierrez Ortiz Christopher','Beltrán Molina Nicolás']},
+ {no:5, grupo:'Sorkre', lugar:'Aguadas Caldas', lider:'Reyes Forero Ariadna Kaori', integrantes:['Rodriguez Osorio Laura Catalina']},
+ {no:6, grupo:'Likelu', lugar:'Mesitas', lider:'Murcia Moreno Lina Alejandra', integrantes:['Ramirez Ramirez Luz Daniela','Cruz Borda Kevin David','Albañil Camacho Michael Yesid']},
+ {no:7, grupo:'Inefable Studio', lugar:'Monserrate', lider:'Moreno Gómez María Camila', integrantes:['Guilarte Cotrina Juan David','Benavides Narváez Danna Camila','Escalante Rodriguez Lady Juliana']},
+ {no:8, grupo:'Sin Nombre 1', lugar:'Engativa', lider:'Reyes Ruiz Jose David', integrantes:[]},
+ {no:9, grupo:'Xpress studio', lugar:'Sibaté', lider:'Vargas Hernandez Thomas', integrantes:['Rincon Erazo Geraldine Aileen','Castiblanco Leal Juan Esteban']},
+ {no:10, grupo:'Sin Nombre 2', lugar:'Monserrate', lider:'Muñoz Rubiano Lincoln Esteban', integrantes:[]}
+];
+const folders = ['01_Estrategia','02_IdentidadVisual','03_IdentidadVerbalSonora','04_BrandBook','05_Comunicacion','06_Presentacion'];
+const generalChecks = ['Linktree o repositorio único funcional','Carpetas organizadas correctamente','Todos los enlaces funcionan','Archivos PDF incluidos','Archivos editables incluidos','Evidencias del proceso incluidas'];
+const excellence = ['Evidencia participación comunitaria.','Interpreta adecuadamente la identidad del territorio.','Presenta una propuesta diferenciadora frente a otros territorios.','Integra coherentemente identidad visual, verbal y sonora.','Demuestra viabilidad de implementación real.','Genera apropiación, sentido de pertenencia e impacto cultural.','Presenta calidad profesional en todos los entregables.'];
+const sections = [
+ {id:'estrategia', title:'1. Estrategia de Marca Territorio', weight:15, checksTitle:'PDF 01 – Estrategia Territorial', checks:['Diagnóstico territorial','Hallazgos','Insight','Concepto de marca','Público objetivo','Competidores','Propósito','Posicionamiento','Valores','Personalidad','Esencia de marca'], ratings:['Diagnóstico territorial','Concepto estratégico','Plataforma de marca','Argumentación']},
+ {id:'visual', title:'2. Sistema de Identidad Visual', weight:20, pre:['Archivo Adobe Illustrator incluido'], checksTitle:'PDF 02 – Sistema Visual', checks:['Logo principal','Variantes','Área de protección','Escalabilidad','Paleta cromática','Sistema tipográfico','Iconografía','Patrones y texturas','Dirección de arte fotográfica','Aplicaciones básicas'], ratings:['Coherencia conceptual','Calidad formal','Sistema visual','Versatilidad']},
+ {id:'verbal', title:'3. Sistema Verbal y Sonoro', weight:15, checksTitle:'PDF 03 – Sistema Verbal y Sonoro', checks:['Naming','Justificación semántica','Tagline','Voz y tono','Mensajes clave','Mapa sonoro','Concepto sonoro'], extraTitle:'Archivos multimedia', extra:['Sound logo MP3','Sound logo con voz MP3','Logo animado (video)','Enlace YouTube o Vimeo'], ratings:['Naming y narrativa','Arquitectura verbal','Sistema sonoro','Integración de sistemas']},
+ {id:'brandbook', title:'4. Libro de Marca', weight:20, checksTitle:'Verificación de entregables', checks:['Archivo editable empaquetado','PDF final','ISSUU o Calaméo','Máximo 60 páginas'], chapters:[['Capítulo 1. Plataforma Estratégica',['Hallazgos','Insight','Concepto','Propósito','Territorio de marca','Posicionamiento','Valores','Personalidad','Esencia']],['Capítulo 2. Sistema de Identidad Visual',['Logo','Variantes','Construcción','Paleta','Tipografía','Iconografía','Patrones','Dirección de arte']],['Capítulo 3. Sistema Verbal',['Naming','Tagline','Voz','Tono','Arquitectura de mensajes']],['Capítulo 4. Sistema Sonoro',['Mapa sonoro','Sound logo','Voz de marca']],['Capítulo 5. Aplicaciones',['Comunicación gráfica','Merchandising','Activaciones','Entornos físicos','Entornos digitales']]], ratings:['Estructura','Completitud','Normatividad','Diseño editorial']},
+ {id:'activacion', title:'5. Activación y Comunicación de Marca', weight:20, checksTitle:'Video promocional', checks:['Video incluido','Duración entre 1 y 2 minutos','Storytelling','Sistema visual','Sound logo','Identidad verbal'], extraTitle:'Aplicaciones obligatorias', extra:['Póster','Plegable','Merchandising'], ratings:['Narrativa territorial','Integración del sistema de identidad','Calidad técnica y profesional','Impacto comunicacional']},
+ {id:'presentacion', title:'6. Presentación Final', weight:10, checksTitle:'Verificación', checks:['Presentación PDF','Introducción en inglés','Productos físicos exhibidos','Evidencias de socialización comunitaria','Cumplió tiempo establecido'], note:'Duración máxima: 10 minutos', ratings:['Comunicación profesional','Introducción en inglés','Dominio del proyecto','Claridad y síntesis']}
+];
+
+function slug(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')}
+function ynTable(id, rows){
+  let html='<table><thead><tr><th>Elemento</th><th class="actions">Sí</th><th class="actions">No</th></tr></thead><tbody>';
+  rows.forEach((r,i)=>{const n=`${id}_${slug(r)}`; html+=`<tr><td>${r}</td><td class="actions"><input type="radio" name="${n}" value="si"></td><td class="actions"><input type="radio" name="${n}" value="no"></td></tr>`});
+  return html+'</tbody></table>';
+}
+function checklist(id, rows){return `<div class="check-columns">${rows.map(r=>`<label class="pillcheck"><input type="checkbox" name="${id}_${slug(r)}"> ${r}</label>`).join('')}</div>`}
+function ratings(id, rows){
+  const opts=[['5','Excelente 5'],['4','Bueno 4'],['3','Aceptable 3'],['2','Insuficiente 2'],['1','Insuficiente 1']];
+  let html='<div class="rating-row rating-head"><div>Criterio</div>'+opts.map(o=>`<div>${o[1]}</div>`).join('')+'</div>';
+  rows.forEach(r=>{const n=`rating_${id}_${slug(r)}`; html+=`<div class="rating-row"><div><strong>${r}</strong></div>${opts.map(o=>`<label><input type="radio" name="${n}" value="${o[0]}"> ${o[1]}</label>`).join('')}</div>`});
+  return html;
+}
+function sectionCard(s){
+  let html=`<div class="card" id="card_${s.id}"><div class="section-title"><h2>${s.title}</h2><span class="weight">${s.weight}%</span></div>`;
+  if(s.note) html+=`<p class="hint">${s.note}</p>`;
+  html+='<h3>Verificación de entregables</h3>';
+  if(s.pre) html+=checklist(s.id+'_pre', s.pre);
+  html+=`<h3>${s.checksTitle}</h3>${ynTable(s.id+'_checks', s.checks)}`;
+  if(s.extra) html+=`<h3>${s.extraTitle}</h3>${ynTable(s.id+'_extra', s.extra)}`;
+  if(s.chapters){ html+='<h3>Verificación de estructura</h3>'; s.chapters.forEach(([title,items])=>{html+=`<div class="chapter"><strong>${title}</strong>${checklist(s.id+'_'+slug(title),items)}</div>`}); }
+  html+=`<h3>Valoración</h3>${ratings(s.id,s.ratings)}<div class="scorebox"><button class="btn" type="button" onclick="useAverage('${s.id}')">Usar promedio</button><div class="field"><label>Nota componente</label><input type="number" min="0" max="5" step="0.01" name="nota_${s.id}" oninput="calculate()"></div><div>Resultado ponderado: <span class="result" id="res_${s.id}">0.00</span></div></div><div class="field" style="margin-top:12px"><label>Observaciones</label><textarea name="obs_${s.id}"></textarea></div></div>`;
+  return html;
+}
+function allMembers(g){return [g.lider, ...g.integrantes].filter(Boolean)}
+function renderGroups(){
+  const select=document.getElementById('grupoSelect');
+  select.innerHTML='<option value="">Seleccione un grupo</option>'+groups.map(g=>`<option value="${g.no}">${g.no}. ${g.grupo} — ${g.lugar}</option>`).join('');
+  document.getElementById('quickGroups').innerHTML=groups.map(g=>`<button type="button" class="group-chip" onclick="selectGroup('${g.no}')"><b>${g.no}. ${g.grupo}</b><br><span>${g.lugar}</span></button>`).join('');
+}
+function selectGroup(no){
+  const g=groups.find(x=>String(x.no)===String(no));
+  const select=document.getElementById('grupoSelect');
+  if(select) select.value=no || '';
+  if(!g){
+    document.getElementById('groupInfo').innerHTML='<strong>Grupo seleccionado</strong><div class="group-roster">Seleccione un grupo para cargar automáticamente territorio e integrantes.</div>';
+    return;
+  }
+  document.querySelector('[name="territorio"]').value=g.lugar;
+  document.querySelector('[name="integrantes"]').value=allMembers(g).join('; ');
+  document.getElementById('groupInfo').innerHTML=`<strong>${g.no}. ${g.grupo} · ${g.lugar}</strong><div class="group-roster"><b>Líder:</b> ${g.lider}<br><b>Integrantes:</b> ${g.integrantes.length ? g.integrantes.join('; ') : 'Sin integrantes adicionales en el documento.'}</div>`;
+}
+function render(){
+  renderGroups();
+  document.getElementById('folders').innerHTML=folders.map(f=>`<label class="pillcheck"><input type="checkbox" name="folder_${slug(f)}"> ${f}</label>`).join('');
+  document.getElementById('generalTable').innerHTML=ynTable('general', generalChecks);
+  document.getElementById('sections').innerHTML=sections.map(sectionCard).join('');
+  document.getElementById('excellence').innerHTML=excellence.map((e,i)=>`<label class="pillcheck"><input type="checkbox" name="excel_${i}" onchange="calculate()"> ${e}</label>`).join('');
+  document.querySelectorAll('input, select, textarea').forEach(el=>el.addEventListener('change',calculate));
+  calculate();
+}
+function avgFor(id){
+  const vals=[...document.querySelectorAll(`input[name^="rating_${id}_"]:checked`)].map(x=>Number(x.value));
+  return vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : 0;
+}
+function useAverage(id){document.querySelector(`[name="nota_${id}"]`).value=avgFor(id).toFixed(2); calculate();}
+function calculate(){
+  let total=0;
+  const body=document.getElementById('summaryBody'); body.innerHTML='';
+  sections.forEach(s=>{
+    const note=Number(document.querySelector(`[name="nota_${s.id}"]`)?.value||0);
+    const weighted=note*s.weight/100; total+=weighted;
+    document.getElementById(`res_${s.id}`).textContent=weighted.toFixed(2);
+    body.innerHTML+=`<tr><td>${s.title.replace(/^\d+\.\s*/, '')}<br><span class="small">Nota ${note.toFixed(2)} · Peso ${s.weight}%</span></td><td>${weighted.toFixed(2)}</td></tr>`;
+  });
+  document.getElementById('finalScore').textContent=total.toFixed(2);
+  document.getElementById('finalBar').style.width=Math.max(0,Math.min(100,total/5*100))+'%';
+  document.getElementById('excelCount').textContent=document.querySelectorAll('input[name^="excel_"]:checked').length;
+}
+function collect(){
+  const data={}; document.querySelectorAll('input, select, textarea').forEach(el=>{ if(el.type==='radio'){ if(el.checked) data[el.name]=el.value; } else if(el.type==='checkbox') data[el.name]=el.checked; else data[el.name]=el.value; });
+  data._finalScore=document.getElementById('finalScore').textContent; data._savedAt=new Date().toISOString(); return data;
+}
+function apply(data){
+  document.querySelectorAll('input, select, textarea').forEach(el=>{ if(el.type==='radio') el.checked=data[el.name]===el.value; else if(el.type==='checkbox') el.checked=!!data[el.name]; else if(data[el.name]!==undefined) el.value=data[el.name]; }); if(data.grupo) selectGroup(data.grupo); calculate();
+}
+function saveLocal(){localStorage.setItem('checklistMarcaTerritorio', JSON.stringify(collect())); alert('Evaluación guardada en este navegador.');}
+function loadLocal(){const raw=localStorage.getItem('checklistMarcaTerritorio'); if(!raw) return alert('No hay una evaluación guardada.'); apply(JSON.parse(raw));}
+function exportJSON(){const blob=new Blob([JSON.stringify(collect(), null, 2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='evaluacion_marca_territorio.json'; a.click(); URL.revokeObjectURL(a.href);}
+function resetForm(){if(confirm('¿Limpiar toda la evaluación?')){document.querySelectorAll('input, select, textarea').forEach(el=>{if(el.type==='radio'||el.type==='checkbox') el.checked=false; else el.value='';}); selectGroup(''); calculate();}}
+render();
+</script>
+</body>
+</html>
